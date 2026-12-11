@@ -60,3 +60,12 @@ def recuperarPassword():
 
     resultado, status_code = UsuarioController.recuperarPassword(identificacion, correo)
     return jsonify(resultado), status_code
+
+#verificacion de rol
+from flask_jwt_extended import jwt_required, get_jwt_identity, get_jwt
+
+# Opción A: Consultar el rol por username (GET /api/usuarios/rol/andres)
+@usuarioRuta.route('/api/usuarios/rol/<string:username>', methods=['GET'])
+def obtenerRolUsuario(username):
+    resultado, status_code = UsuarioController.verificarTipoUsuario(username)
+    return jsonify(resultado), status_code

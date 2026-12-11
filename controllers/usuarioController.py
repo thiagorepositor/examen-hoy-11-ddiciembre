@@ -206,3 +206,28 @@ class UsuarioController:
         except Exception as e:
             db.session.rollback()
             return {"error": f"Error al recuperar contraseña: {str(e)}"}, 500
+        
+        #verificacion de rol
+    @staticmethod
+    def verificarTipoUsuario(username):
+        if not username:
+            return {"error": "Se requiere el nombre de usuario"}, 400
+
+        try:
+            usuario = Usuario.query.filter_by(username=username).first()
+
+            if not usuario:
+                return {"error": "Usuario no encontrado"}, 404
+
+            es_instructor = usuario.tipo == 'Instructor'
+            es_aprendiz = usuario.tipo == 'Aprendiz'
+
+            return {
+                "username": usuario.username,
+                "tipo": usuario.tipo,
+                "esInstructor": es_instructor,
+                "esAprendiz": es_aprendiz
+            }, 200
+
+        except Exception as e:
+            return {"error": f"Error al consultar el tipo de usuario: {str(e)}"}, 500
